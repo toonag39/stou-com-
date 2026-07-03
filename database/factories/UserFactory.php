@@ -2,42 +2,88 @@
 
 namespace Database\Factories;
 
+use App\Enums\UserRole;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\User>
+ * @extends Factory<\App\Models\User>
  */
 class UserFactory extends Factory
 {
     /**
-     * The current password being used by the factory.
+     * รหัสผ่านเริ่มต้นสำหรับ Factory
      */
     protected static ?string $password;
 
     /**
-     * Define the model's default state.
+     * ข้อมูลผู้ใช้สำหรับการทดสอบ
      *
      * @return array<string, mixed>
      */
     public function definition(): array
     {
+        $username = fake()->unique()->userName();
+
         return [
             'name' => fake()->name(),
+            'username' => $username,
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
+            'role' => UserRole::MANAGEMENT_ADMIN,
+            'is_active' => true,
             'remember_token' => Str::random(10),
         ];
     }
 
     /**
-     * Indicate that the model's email address should be unverified.
+     * ผู้ดูแลระบบสูงสุด
+     */
+    public function systemAdmin(): static
+    {
+        return $this->state(fn (): array => [
+            'role' => UserRole::SYSTEM_ADMIN,
+        ]);
+    }
+
+    /**
+     * ผู้ควบคุมระบบ
+     */
+    public function managementAdmin(): static
+    {
+        return $this->state(fn (): array => [
+            'role' => UserRole::MANAGEMENT_ADMIN,
+        ]);
+    }
+
+    /**
+     * ผู้บริหาร
+     */
+    public function executive(): static
+    {
+        return $this->state(fn (): array => [
+            'role' => UserRole::EXECUTIVE,
+        ]);
+    }
+
+    /**
+     * บัญชีที่ถูกระงับ
+     */
+    public function inactive(): static
+    {
+        return $this->state(fn (): array => [
+            'is_active' => false,
+        ]);
+    }
+
+    /**
+     * อีเมลยังไม่ได้ยืนยัน
      */
     public function unverified(): static
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (): array => [
             'email_verified_at' => null,
         ]);
     }
