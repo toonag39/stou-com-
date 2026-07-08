@@ -16,12 +16,12 @@ class SystemAdminSeeder extends Seeder
     {
         User::updateOrCreate(
             [
-                'username' => 'systemadmin',
+                'username' => 'admin',
             ],
             [
-                'name' => 'ผู้ดูแลระบบ STOU ECCC',
+                'name' => 'แอดมินระบบควบคุมการสอบออนไลน์',
                 'email' => 'systemadmin@stou.local',
-                'password' => Hash::make('ChangeMe123!'),
+                'password' => Hash::make('Admin@1234'),
                 'role' => UserRole::SYSTEM_ADMIN,
                 'is_active' => true,
                 'email_verified_at' => now(),

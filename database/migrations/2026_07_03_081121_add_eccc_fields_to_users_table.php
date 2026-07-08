@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * เพิ่มข้อมูลที่จำเป็นสำหรับผู้ใช้งาน STOU ECCC
+     * เพิ่มข้อมูลที่จำเป็นสำหรับผู้ใช้งานระบบควบคุมการสอบออนไลน์
      */
     public function up(): void
     {

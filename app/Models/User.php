@@ -76,6 +76,11 @@ class User extends Authenticatable
         return $this->role?->canOperateCommandCenter() ?? false;
     }
 
+    public function canAnswerQuestions(): bool
+    {
+        return $this->role?->canAnswerQuestions() ?? false;
+    }
+
     /**
      * เฉพาะ System Admin เท่านั้น
      */

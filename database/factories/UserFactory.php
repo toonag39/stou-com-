@@ -3,12 +3,13 @@
 namespace Database\Factories;
 
 use App\Enums\UserRole;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
- * @extends Factory<\App\Models\User>
+ * @extends Factory<User>
  */
 class UserFactory extends Factory
 {
@@ -39,7 +40,7 @@ class UserFactory extends Factory
     }
 
     /**
-     * ผู้ดูแลระบบสูงสุด
+     * แอดมิน
      */
     public function systemAdmin(): static
     {
@@ -49,12 +50,19 @@ class UserFactory extends Factory
     }
 
     /**
-     * ผู้ควบคุมระบบ
+     * ผู้จัดการสอบ
      */
     public function managementAdmin(): static
     {
         return $this->state(fn (): array => [
             'role' => UserRole::MANAGEMENT_ADMIN,
+        ]);
+    }
+
+    public function questionCommittee(): static
+    {
+        return $this->state(fn (): array => [
+            'role' => UserRole::QUESTION_COMMITTEE,
         ]);
     }
 

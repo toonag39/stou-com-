@@ -14,6 +14,10 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/');
 
-        $response->assertStatus(200);
+        $response
+            ->assertOk()
+            ->assertSee('ระบบควบคุมการสอบออนไลน์')
+            ->assertSee('กรรมการคุมสอบ')
+            ->assertSee(route('viewer.login'), false);
     }
 }
